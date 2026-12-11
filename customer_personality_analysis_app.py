@@ -1,11 +1,11 @@
-import joblib
+import pickle
 import matplotlib.pyplot as plt
 import pandas as pd
 import streamlit as st
 
 
 data_path = "data/marketing_campaign.csv"
-model_path = "model/customer_model.joblib"
+model_path = "model/customer_model.pkl"
 
 st.title("Customer Personality Analysis")
 
@@ -25,7 +25,9 @@ st.markdown(
     "and predict whether a new customer fits the higher- or lower-spending segment."
 )
 
-saved = joblib.load(model_path)
+with open(model_path, "rb") as file:
+    saved = pickle.load(file)
+    
 model = saved["model"]
 features = saved["features"]
 cluster_names = saved["cluster_names"]
