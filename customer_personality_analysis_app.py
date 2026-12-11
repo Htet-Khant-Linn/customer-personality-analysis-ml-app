@@ -27,7 +27,7 @@ st.markdown(
 
 with open(model_path, "rb") as file:
     saved = pickle.load(file)
-    
+
 model = saved["model"]
 features = saved["features"]
 cluster_names = saved["cluster_names"]
@@ -66,7 +66,7 @@ with st.sidebar:
     x_feature = st.selectbox("X-axis feature", features, index=0)
     y_feature = st.selectbox("Y-axis feature", features, index=2)
     cluster_choice = st.selectbox(
-        "Cluster to view",
+        "Cluster shown in table",
         sorted(cluster_names),
         format_func=cluster_names.get,
     )
